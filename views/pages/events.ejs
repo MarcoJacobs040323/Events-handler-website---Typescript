@@ -1,0 +1,38 @@
+<html lang="en">
+<%- include('../partials/header.ejs') %> <!--Includes the HEAD element from the partials file-->
+<body>
+    <div id="EventsWrapper">
+        <div id="AddNewEvent">
+            <h3 id="NewEventHeading">Add a new Event</h3>
+            <form method="POST" action="/events">
+                <input type="text" name="title" id="NewEventName" placeholder="Event Name" required>
+                <input type="date" name="date" id="NewEventDate" required>
+                <textarea name="description" placeholder="Event Details" required></textarea>
+                <input type="text" name="location" placeholder="Location" required>
+                <input type="email" name="organizer" placeholder="Organizer Email" required>
+                <button type="submit" id="submitEvent">Add Event</button>
+            </form>
+        </div>
+
+        <div id="DisplayEvent">
+            <% events.forEach(event => { %>
+            <div id="Event1">
+                <% if (event.image) { %>
+                 <img src="<%= event.image %>" alt="<%= event.title %>" class="event-image">
+                <% } %>
+                 <h3><%= event.title %></h3>
+                <div class="event-details">
+                   <p class="event-date">📅 <%= new Date(event.date).toLocaleDateString() %></p>
+                   <p class="event-location">📍 <%= event.location %></p>
+                 <% if (event.description) { %>
+                    <p class="event-description"><%= event.description %></p>
+                     <% } %>
+                </div>
+            </div>
+  <% }); %>
+</div>
+    <footer>
+        <%- include('../partials/footer.ejs') %> <!--Includes the Footer element from the partials file-->
+    </footer>
+</body>
+</html>
